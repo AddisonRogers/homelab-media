@@ -916,6 +916,110 @@
     "overrides": []
    },
    "options": {}
+  },
+  {
+   "id": 23,
+   "title": "Server uptime, 30 days",
+   "type": "stat",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 51,
+    "w": 4,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "count_over_time(max(up)[30d:1m]) / 432",
+     "legendFormat": "Server up",
+     "instant": true,
+     "range": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "decimals": 1
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 24,
+   "title": "Server uptime, 90 days",
+   "type": "stat",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 4,
+    "y": 51,
+    "w": 4,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "count_over_time(max(up)[90d:1m]) / 1296",
+     "legendFormat": "Server up",
+     "instant": true,
+     "range": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "decimals": 1
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 25,
+   "title": "Server uptime per day",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 51,
+    "w": 16,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "count_over_time(max(up)[1d:1m]) / 14.4 or vector(0)",
+     "legendFormat": "Server up",
+     "instant": false,
+     "range": true,
+     "interval": "1d"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "decimals": 1,
+     "min": 0,
+     "max": 100,
+     "custom": {
+      "drawStyle": "bars",
+      "fillOpacity": 70
+     }
+    },
+    "overrides": []
+   },
+   "options": {},
+   "timeFrom": "90d"
   }
  ]
 }
