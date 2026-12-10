@@ -790,7 +790,6 @@
      "url_options": {
       "method": "GET"
      },
-     "root_selector": "$[$exists(NowPlayingItem)]",
      "columns": [
       {
        "selector": "UserName",
@@ -829,7 +828,34 @@
     "defaults": {},
     "overrides": []
    },
-   "options": {}
+   "options": {},
+   "transformations": [
+    {
+     "id": "filterByValue",
+     "options": {
+      "type": "exclude",
+      "match": "any",
+      "filters": [
+       {
+        "fieldName": "Title",
+        "config": {
+         "id": "isNull",
+         "options": {}
+        }
+       },
+       {
+        "fieldName": "Title",
+        "config": {
+         "id": "equal",
+         "options": {
+          "value": ""
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
   },
   {
    "id": 21,
