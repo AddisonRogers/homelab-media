@@ -620,8 +620,8 @@
    "targets": [
     {
      "refId": "A",
-     "expr": "sum by (state) (qbittorrent_torrent_states)",
-     "legendFormat": "{{state}}",
+     "expr": "sum by (name) (qbittorrent_torrent_states) > 0",
+     "legendFormat": "{{name}}",
      "instant": false,
      "range": true
     }
