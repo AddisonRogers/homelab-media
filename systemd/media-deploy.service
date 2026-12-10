@@ -1,0 +1,9 @@
+[Unit]
+Description=Deploy the media stack from git
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/media/deploy.sh
+TimeoutStartSec=30min

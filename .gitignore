@@ -1,0 +1,9 @@
+# This repo sits inside ~/media on the server: ignore everything except what is listed.
+*
+!.gitignore
+!docker-compose.yml
+!renovate.json
+!deploy.sh
+!README.md
+!systemd/
+!systemd/*
