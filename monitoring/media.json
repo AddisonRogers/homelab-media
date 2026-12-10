@@ -790,8 +790,39 @@
      "url_options": {
       "method": "GET"
      },
-     "root_selector": "$[NowPlayingItem].{\"User\": UserName, \"Series\": NowPlayingItem.SeriesName, \"Title\": NowPlayingItem.Name, \"Device\": DeviceName, \"Method\": PlayState.PlayMethod, \"Paused\": PlayState.IsPaused}",
-     "columns": []
+     "root_selector": "$[$exists(NowPlayingItem)]",
+     "columns": [
+      {
+       "selector": "UserName",
+       "text": "User",
+       "type": "string"
+      },
+      {
+       "selector": "NowPlayingItem.SeriesName",
+       "text": "Series",
+       "type": "string"
+      },
+      {
+       "selector": "NowPlayingItem.Name",
+       "text": "Title",
+       "type": "string"
+      },
+      {
+       "selector": "DeviceName",
+       "text": "Device",
+       "type": "string"
+      },
+      {
+       "selector": "PlayState.PlayMethod",
+       "text": "Method",
+       "type": "string"
+      },
+      {
+       "selector": "PlayState.IsPaused",
+       "text": "Paused",
+       "type": "string"
+      }
+     ]
     }
    ],
    "fieldConfig": {
