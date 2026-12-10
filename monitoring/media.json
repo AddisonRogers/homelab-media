@@ -633,6 +633,232 @@
     "overrides": []
    },
    "options": {}
+  },
+  {
+   "id": 18,
+   "title": "Other services",
+   "type": "stat",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 28,
+    "w": 24,
+    "h": 4
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "probe_success",
+     "legendFormat": "{{service}}",
+     "instant": true,
+     "range": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "mappings": [
+      {
+       "type": "value",
+       "options": {
+        "0": {
+         "text": "DOWN",
+         "color": "red"
+        },
+        "1": {
+         "text": "UP",
+         "color": "green"
+        }
+       }
+      }
+     ]
+    },
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 19,
+   "title": "Requests",
+   "type": "stat",
+   "datasource": {
+    "type": "yesoreyeram-infinity-datasource",
+    "uid": "seerr"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 32,
+    "w": 24,
+    "h": 4
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "yesoreyeram-infinity-datasource",
+      "uid": "seerr"
+     },
+     "type": "json",
+     "source": "url",
+     "parser": "backend",
+     "format": "table",
+     "url": "http://seerr:5055/api/v1/request/count",
+     "url_options": {
+      "method": "GET"
+     },
+     "columns": [
+      {
+       "selector": "total",
+       "text": "Total",
+       "type": "number"
+      },
+      {
+       "selector": "pending",
+       "text": "Pending approval",
+       "type": "number"
+      },
+      {
+       "selector": "processing",
+       "text": "Processing",
+       "type": "number"
+      },
+      {
+       "selector": "completed",
+       "text": "Completed",
+       "type": "number"
+      },
+      {
+       "selector": "declined",
+       "text": "Declined",
+       "type": "number"
+      },
+      {
+       "selector": "movie",
+       "text": "Films",
+       "type": "number"
+      },
+      {
+       "selector": "tv",
+       "text": "Series",
+       "type": "number"
+      }
+     ]
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "values": false,
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": ""
+    }
+   }
+  },
+  {
+   "id": 20,
+   "title": "Now playing",
+   "type": "table",
+   "datasource": {
+    "type": "yesoreyeram-infinity-datasource",
+    "uid": "jellyfin"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 36,
+    "w": 24,
+    "h": 6
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "yesoreyeram-infinity-datasource",
+      "uid": "jellyfin"
+     },
+     "type": "json",
+     "source": "url",
+     "parser": "backend",
+     "format": "table",
+     "url": "http://jellyfin:8096/Sessions",
+     "url_options": {
+      "method": "GET"
+     },
+     "root_selector": "$[NowPlayingItem].{\"User\": UserName, \"Series\": NowPlayingItem.SeriesName, \"Title\": NowPlayingItem.Name, \"Device\": DeviceName, \"Method\": PlayState.PlayMethod, \"Paused\": PlayState.IsPaused}",
+     "columns": []
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 21,
+   "title": "CPU by container (cores)",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 42,
+    "w": 12,
+    "h": 9
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "rate(podman_container_cpu_seconds_total[5m]) * on(id) group_left(name) podman_container_info",
+     "legendFormat": "{{name}}",
+     "instant": false,
+     "range": true
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   },
+   "options": {}
+  },
+  {
+   "id": 22,
+   "title": "Memory by container",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prometheus"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 42,
+    "w": 12,
+    "h": 9
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "podman_container_mem_usage_bytes * on(id) group_left(name) podman_container_info",
+     "legendFormat": "{{name}}",
+     "instant": false,
+     "range": true
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bytes"
+    },
+    "overrides": []
+   },
+   "options": {}
   }
  ]
 }

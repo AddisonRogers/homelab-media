@@ -5,3 +5,21 @@ datasources:
     type: prometheus
     url: http://prometheus:9090
     isDefault: true
+  - name: Seerr
+    uid: seerr
+    type: yesoreyeram-infinity-datasource
+    url: http://seerr:5055
+    jsonData:
+      allowedHosts: ["http://seerr:5055"]
+      httpHeaderName1: X-Api-Key
+    secureJsonData:
+      httpHeaderValue1: '$SEERR_API_KEY'
+  - name: Jellyfin
+    uid: jellyfin
+    type: yesoreyeram-infinity-datasource
+    url: http://jellyfin:8096
+    jsonData:
+      allowedHosts: ["http://jellyfin:8096"]
+      httpHeaderName1: Authorization
+    secureJsonData:
+      httpHeaderValue1: 'MediaBrowser Token="$JELLYFIN_API_KEY"'

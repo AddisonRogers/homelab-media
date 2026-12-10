@@ -198,6 +198,24 @@ services:
       - EXPORTER_PORT=8090
     restart: always
 
+  blackbox:
+    image: docker.io/prom/blackbox-exporter:v0.30.0
+    container_name: blackbox
+    restart: always
+
+  # The podman socket gives full control of this user's containers: publish no ports here.
+  podman-exporter:
+    image: quay.io/navidys/prometheus-podman-exporter:v2.0.0
+    container_name: podman-exporter
+    user: root
+    environment:
+      - CONTAINER_HOST=unix:///run/podman/podman.sock
+    volumes:
+      - /run/user/1000/podman/podman.sock:/run/podman/podman.sock
+    security_opt:
+      - label=disable
+    restart: always
+
   prometheus:
     image: docker.io/prom/prometheus:v3.16.0
     container_name: prometheus
@@ -217,6 +235,9 @@ services:
       - "3000:3000"
     environment:
       - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD}
+      - GF_PLUGINS_PREINSTALL_SYNC=yesoreyeram-infinity-datasource@4.1.9
+      - SEERR_API_KEY=${SEERR_API_KEY}
+      - JELLYFIN_API_KEY=${JELLYFIN_API_KEY}
       - GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH=/etc/grafana/provisioning/dashboards/media.json
     volumes:
       - ./monitoring/datasource.yml:/etc/grafana/provisioning/datasources/datasource.yml:ro,z

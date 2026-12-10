@@ -17,3 +17,26 @@ scrape_configs:
   - job_name: qbittorrent
     static_configs:
       - targets: ["qbittorrent-exporter:8090"]
+  - job_name: podman
+    static_configs:
+      - targets: ["podman-exporter:9882"]
+  - job_name: probe
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+    static_configs:
+      - targets: ["http://jellyfin:8096/health"]
+        labels: {service: "Jellyfin"}
+      - targets: ["http://seerr:5055/api/v1/settings/public"]
+        labels: {service: "Seerr"}
+      - targets: ["http://byparr:8191"]
+        labels: {service: "Byparr"}
+      - targets: ["http://arr-mcp:6060"]
+        labels: {service: "arr-mcp"}
+      - targets: ["http://letterboxed-list:5000"]
+        labels: {service: "Letterboxd list"}
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - target_label: __address__
+        replacement: blackbox:9115
