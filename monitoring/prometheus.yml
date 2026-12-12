@@ -29,6 +29,10 @@ scrape_configs:
         labels: {service: "Jellyfin"}
       - targets: ["http://seerr:5055/api/v1/settings/public"]
         labels: {service: "Seerr"}
+      - targets: ["http://komga:25600/actuator/health"]
+        labels: {service: "Komga"}
+      - targets: ["http://kapowarr:5656"]
+        labels: {service: "Kapowarr"}
       - targets: ["http://byparr:8191"]
         labels: {service: "Byparr"}
       - targets: ["http://arr-mcp:6060"]

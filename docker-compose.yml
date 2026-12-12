@@ -246,6 +246,34 @@ services:
       - grafana-data:/var/lib/grafana
     restart: always
 
+  komga:
+    image: docker.io/gotson/komga:1.30.3
+    container_name: komga
+    ports:
+      - "25600:25600"
+    environment:
+      - TZ=Europe/London
+    volumes:
+      - ./config/komga:/config:Z
+      - ./books:/books:z
+    restart: always
+
+  # Downloads into ./books, which Komga reads. Set /books as the root folder in its settings.
+  kapowarr:
+    image: docker.io/mrcas/kapowarr:v1.3.2
+    container_name: kapowarr
+    ports:
+      - "5656:5656"
+    environment:
+      - PUID=0
+      - PGID=0
+      - TZ=Europe/London
+    volumes:
+      - ./config/kapowarr/db:/app/db:Z
+      - ./config/kapowarr/temp:/app/temp_downloads:Z
+      - ./books:/books:z
+    restart: always
+
 volumes:
   prometheus-data:
   grafana-data:
