@@ -258,20 +258,44 @@ services:
       - ./books:/books:z
     restart: always
 
-  # Downloads into ./books, which Komga reads. Set /books as the root folder in its settings.
-  kapowarr:
-    image: docker.io/mrcas/kapowarr:v1.3.2
-    container_name: kapowarr
+  # Trial alongside komga: owns ./comics (komga still reads ./books), UI on 3001 (Grafana owns 3000).
+  # Needs NEXTAUTH_SECRET in .env (openssl rand -base64 48); losing it makes stored keys unreadable.
+  omnibus:
+    image: ghcr.io/hankscafe/omnibus:latest
+    container_name: omnibus
     ports:
-      - "5656:5656"
+      - "3001:3000"
     environment:
-      - PUID=0
-      - PGID=0
       - TZ=Europe/London
+      - NEXTAUTH_URL=http://homelab:3001
+      - NEXTAUTH_SECRET=${NEXTAUTH_SECRET}
+      - DATABASE_URL=file:/config/omnibus.db
+      - OMNIBUS_REDIS_URL=redis://omnibus-redis:6379
+      - OMNIBUS_ENGINE_URL=http://omnibus-engine:8000
     volumes:
-      - ./config/kapowarr/db:/app/db:Z
-      - ./config/kapowarr/temp:/app/temp_downloads:Z
-      - ./books:/books:z
+      - ./config/omnibus:/config:Z
+      - ./config/omnibus-data:/data:Z
+      - ./comics:/data/comics:z
+    depends_on:
+      - omnibus-redis
+      - omnibus-engine
+    restart: always
+
+  omnibus-engine:
+    image: ghcr.io/hankscafe/omnibus-engine:latest
+    container_name: omnibus-engine
+    environment:
+      - TZ=Europe/London
+      - NEXTAUTH_SECRET=${NEXTAUTH_SECRET}
+    volumes:
+      - ./config/omnibus:/config:Z
+      - ./config/omnibus-data:/data:Z
+      - ./comics:/data/comics:z
+    restart: always
+
+  omnibus-redis:
+    image: docker.io/library/redis:7-alpine
+    container_name: omnibus-redis
     restart: always
 
 volumes:
