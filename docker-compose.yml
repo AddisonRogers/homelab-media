@@ -277,6 +277,7 @@ services:
       - ./config/omnibus:/config:z
       - ./config/omnibus-data:/data:z
       - ./comics:/data/comics:z
+      - ./downloads:/downloads:z
     depends_on:
       - omnibus-redis
       - omnibus-engine
@@ -294,6 +295,7 @@ services:
       - ./config/omnibus:/config:z
       - ./config/omnibus-data:/data:z
       - ./comics:/data/comics:z
+      - ./downloads:/downloads:z
     restart: always
 
   omnibus-redis:
