@@ -287,6 +287,7 @@ services:
     environment:
       - TZ=Europe/London
       - NEXTAUTH_SECRET=${NEXTAUTH_SECRET}
+      - DATABASE_URL=file:/config/omnibus.db
     volumes:
       - ./config/omnibus:/config:Z
       - ./config/omnibus-data:/data:Z
