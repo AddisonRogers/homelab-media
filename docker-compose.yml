@@ -271,6 +271,9 @@ services:
       - NEXTAUTH_URL=http://homelab:3001
       - NEXTAUTH_SECRET=${NEXTAUTH_SECRET}
       - DATABASE_URL=file:/config/omnibus.db
+      # Shared and on disk: the defaults (/watched, /unmatched) are private to each container.
+      - OMNIBUS_WATCHED_DIR=/data/watched
+      - OMNIBUS_AWAITING_MATCH_DIR=/data/unmatched
       - OMNIBUS_REDIS_URL=redis://omnibus-redis:6379
       - OMNIBUS_ENGINE_URL=http://omnibus-engine:8000
     volumes:
@@ -291,6 +294,9 @@ services:
       - TZ=Europe/London
       - NEXTAUTH_SECRET=${NEXTAUTH_SECRET}
       - DATABASE_URL=file:/config/omnibus.db
+      # Shared and on disk: the defaults (/watched, /unmatched) are private to each container.
+      - OMNIBUS_WATCHED_DIR=/data/watched
+      - OMNIBUS_AWAITING_MATCH_DIR=/data/unmatched
     volumes:
       - ./config/omnibus:/config:z
       - ./config/omnibus-data:/data:z
